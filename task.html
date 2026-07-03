@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Tasks</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Project Tasks</h1>
+
+<input type="text" id="task">
+
+<button onclick="addTask()">Add Task</button>
+
+<ul id="taskList"></ul>
+
+</div>
+
+<script>
+
+function addTask(){
+
+let task=document.getElementById("task").value;
+
+if(task==""){
+
+alert("Enter Task");
+
+return;
+
+}
+
+let li=document.createElement("li");
+
+li.innerHTML=task+
+' <button onclick="completeTask(this)">Complete</button> <button onclick="deleteTask(this)">Delete</button>';
+
+document.getElementById("taskList").appendChild(li);
+
+document.getElementById("task").value="";
+
+}
+
+function completeTask(button){
+
+button.parentElement.style.textDecoration="line-through";
+
+button.disabled=true;
+
+}
+
+function deleteTask(button){
+
+button.parentElement.remove();
+
+}
+
+</script>
+
+</body>
+</html>

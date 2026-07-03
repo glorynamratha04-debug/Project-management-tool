@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Dashboard</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Project Dashboard</h1>
+
+<h2>Create New Project</h2>
+
+<input type="text" id="projectName" placeholder="Project Name">
+
+<button onclick="addProject()">Create Project</button>
+
+<h2>Projects</h2>
+
+<ul id="projectList"></ul>
+
+<a href="tasks.html">
+<button>Manage Tasks</button>
+</a>
+
+</div>
+
+<script>
+
+function addProject(){
+
+let name=document.getElementById("projectName").value;
+
+if(name==""){
+
+alert("Enter Project Name");
+
+return;
+
+}
+
+let li=document.createElement("li");
+
+li.innerHTML=name;
+
+document.getElementById("projectList").appendChild(li);
+
+document.getElementById("projectName").value="";
+
+}
+
+</script>
+
+</body>
+</html>
